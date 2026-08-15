@@ -72,7 +72,7 @@ func WindowFor(year int, zone model.Zone) (Window, error) {
 // Contains 报告时刻 t 是否落在休渔窗口内。
 // 起点为闭区间，终点为开区间：End 即开渔时刻，本身不属于休渔期。
 func (w Window) Contains(t time.Time) bool {
-	return !t.Before(w.Start) && !t.After(w.End)
+	return !t.Before(w.Start) && t.Before(w.End)
 }
 
 // Length 返回休渔窗口总时长。
